@@ -242,3 +242,65 @@ the projection.
 
 Recompute with `sha256sum` on the committed files; the values in the
 committed version of this note are the frozen ones.
+
+## Amendment 1 (2026-12-04): heterogeneity reporting, sensitivity interval and design-effect comparator, replication arm
+
+**Status.** Secondary analysis only. The primary analysis of the
+replication arm, its interval, and the frozen designs do not change.
+
+**Rationale.** A separate pilot suggests run-to-run variance may
+differ sharply between items, and P01's own FPC results show Inkling
+under-covering at every N.
+
+**Scope.** The replication arm only (fresh GSM8K pool, see
+"Replication arm (fresh GSM8K pool)" above), computed separately for
+each model. (The code arm's K = n = 20 design is a different arm and
+is not touched by this amendment.)
+
+**Descriptive heterogeneity reporting (no test, no flag).** For
+each model, report:
+
+- the distribution of per-question accuracy p̂_i: the share of
+  questions at 0, the share at 1, and the share interior;
+- the ICC of the per-run binary scores;
+- the Kish design effect;
+- a beta-binomial overdispersion estimate.
+
+No homogeneity test is specified: with 0/1 scores, s_i^2 = p_i(1−p_i)
+is a function of difficulty, so a test on s_i^2 would reject on
+almost any data.
+
+**Sensitivity interval (always reported).** A question-only cluster
+bootstrap: resample questions with replacement, keeping each chosen
+question's runs intact. B = 10,000 resamples, seed 20261204, giving
+a 95% percentile interval for the model's mean accuracy over the
+fresh pool. It is reported next to the primary interval in every
+output of the replication arm. (The two-stage bootstrap is already a
+frozen P01 method, so as a sensitivity interval it would add
+nothing; the question-only bootstrap is the distinct check.)
+
+**Additional comparator: design-effect-widened iid interval (Qiu
+2026).** For each model, at the replication read point (N = 50,
+K = 5): the pooled Wilson interval over all N x K runs, with its
+half-width multiplied by sqrt(1 + (K − 1) * rho-hat), where rho-hat
+is the ICC reported above. Its empirical coverage at the read point
+is computed by the same subsampling audit as the primary interval's
+and reported next to it. Rationale: Qiu ("How Many Sources, Not Just
+How Many Problems", arXiv 2611.33622) shows this widening restores
+coverage for pass@1 under source-level clustering but is unvalidated
+for run-level clustering and for k > 1; this arm is the
+pre-specified place to check it at run level. The comparator is
+secondary: it does not enter the replication gate above.
+
+**Pre-specification record.** This amendment was written and
+committed on 2026-12-04, before any generation in the replication
+arm or the pilot had run; no outputs from either existed when it
+was written. An earlier version of this amendment, committed the
+same day (a Levene-test screen with a two-stage bootstrap
+sensitivity interval), was superseded before any run and is
+replaced by this text; the comparator paragraph was added on the
+project owner's approval of 2026-12-04, following a full-text
+prior-work review. The OSF registration of this arm (osf.io/6snxb,
+submitted 2026-12-02) predates this amendment and is unchanged by
+it; registrations are immutable once submitted, so this amendment
+lives here, in the freeze note's own record.
